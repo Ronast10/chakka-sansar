@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Vehicles from './pages/Vehicles'
 import Compare from './pages/Compare'
 import NotFound from './pages/NotFound'
+import VehicleDetail from './pages/VehicleDetail'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/vehicles" element={<Vehicles />} />
         <Route path="/compare" element={<Compare />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/vehicles/:id" element={<VehicleDetail />} />
       </Route>
     </Routes>
   )
