@@ -115,7 +115,7 @@ export default function CarDetail() {
           </Link>
           <h1 className="mt-2 text-4xl font-semibold tracking-tight">{car.name}</h1>
           <p className="mt-4 text-3xl font-medium">{formatPrice(car.price)}</p>
-          <p className="mt-1 text-sm text-muted">{formatFullPrice(car.price)} (sample price)</p>
+          <p className="mt-1 text-sm text-muted">{formatFullPrice(car.price)} (Ex-Showroom Nepal)</p>
 
           <p className="mt-6 text-muted">{car.description}</p>
 

@@ -1,4 +1,4 @@
-export const bodyTypes = ['SUV', 'Sedan', 'Hatchback', 'MPV']
+export const bodyTypes = ['SUV', 'Crossover', 'Sedan', 'Hatchback', 'MPV']
 export const drivetrains = ['FWD', 'RWD', 'AWD', '4WD']
 export const fuels = ['Electric', 'Petrol', 'Diesel', 'Hybrid']
 
