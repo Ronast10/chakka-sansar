@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import CarImage from '../components/CarImage'
@@ -7,10 +7,17 @@ import { cars, getCar } from '../data/cars'
 import { getBrand } from '../data/brands'
 import { formatPrice, formatFullPrice } from '../utils/format'
 
+const MIN_SLOTS = 3
+
 export default function CarDetail() {
   const { slug } = useParams()
   const car = getCar(slug)
   const [active, setActive] = useState(0)
+
+  // Go back to the first photo when you open a different car
+  useEffect(() => {
+    setActive(0)
+  }, [slug])
 
   if (!car) {
     return (
@@ -24,6 +31,13 @@ export default function CarDetail() {
   const brand = getBrand(car.brand)
   const isEv = car.fuel === 'Electric'
   const moreFromBrand = cars.filter((c) => c.brand === car.brand && c.id !== car.id).slice(0, 4)
+
+  // Always show at least 3 slots. Empty slots show "BYD 1", "BYD 2", "BYD 3"...
+  const total = Math.max(MIN_SLOTS, car.images.length)
+  const slots = Array.from({ length: total }, (_, i) => ({
+    src: car.images[i] || null,
+    label: `${brand?.name} ${i + 1}`,
+  }))
 
   const stats = [
     { label: isEv ? 'Range' : 'Mileage', value: car.efficiency },
@@ -61,24 +75,31 @@ export default function CarDetail() {
       </Link>
 
       <div className="mt-8 grid gap-10 lg:grid-cols-2">
-        {/* Gallery */}
+        {/* Gallery: big image + 3 clickable slots */}
         <div>
           <CarImage
-            key={car.images[active]}
-            src={car.images[active]}
+            key={`${slug}-${active}`}
+            src={slots[active].src}
             alt={car.name}
+            label={slots[active].label}
             className="aspect-[4/3] w-full rounded-2xl"
           />
+
           <div className="mt-4 grid grid-cols-3 gap-3">
-            {car.images.map((src, i) => (
+            {slots.map((slot, i) => (
               <button
-                key={src}
+                key={`${slug}-${i}`}
                 onClick={() => setActive(i)}
                 className={`overflow-hidden rounded-xl border-2 transition ${
                   active === i ? 'border-ink' : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
               >
-                <CarImage src={src} alt={`${car.name} ${i + 1}`} className="aspect-[4/3] w-full" />
+                <CarImage
+                  src={slot.src}
+                  alt={`${car.name} photo ${i + 1}`}
+                  label={slot.label}
+                  className="aspect-[4/3] w-full rounded-lg"
+                />
               </button>
             ))}
           </div>

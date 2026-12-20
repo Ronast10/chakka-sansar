@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function CarImage({ src, alt, className = '' }) {
+export default function CarImage({ src, alt, label, className = '' }) {
   const [failed, setFailed] = useState(false)
 
   if (!src || failed) {
@@ -8,7 +8,7 @@ export default function CarImage({ src, alt, className = '' }) {
       <div
         className={`flex items-center justify-center bg-stone-100 px-4 text-center text-xs uppercase tracking-widest text-muted ${className}`}
       >
-        {alt}
+        {label || alt}
       </div>
     )
   }

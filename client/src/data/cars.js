@@ -114,14 +114,14 @@ export const cars = [
     highlights: ['Turbo performance', 'Modern design', 'Rich feature list'],
     images: img('proton-x50'),
   },
-  {
-    id: 10, slug: 'chery-qq-ice-cream', name: 'Chery QQ Ice Cream', brand: 'chery',
-    bodyType: 'Hatchback', fuel: 'Electric', drivetrain: 'RWD', price: 2200000,
-    seats: 4, engine: '17.7 kWh battery', power: '40 hp', torque: '85 Nm',
-    transmission: 'Single-speed automatic', efficiency: '170 km',
-    description: 'A tiny, affordable electric city car for short daily commutes.',
-    highlights: ['Very low price', 'Easy to park', 'Cheap to charge'],
-    images: img('chery-qq-ice-cream'),
+    {
+    id: 10, slug: 'chery-q', name: 'Chery Q', brand: 'chery',
+    bodyType: 'Crossover', fuel: 'Electric', drivetrain: 'RWD', price: 3449000,
+    seats: 5, engine: '41.2 kWh LFP battery', power: '90 kW', torque: '115 Nm',
+    transmission: 'Single-speed automatic', efficiency: '400 km (NEDC claimed)',
+    description: 'A compact, urban-focused electric crossover with fast charging, V2L, advanced driver assistance and two trims: Comfort and Premium.',
+    highlights: ['LFP battery with fast charging', 'V2L: power appliances from the car', 'ADAS safety package and 6 airbags'],
+    images: img('chery-q'),
   },
   {
     id: 11, slug: 'dongfeng-nammi-vigo', name: 'Dongfeng Nammi Vigo', brand: 'dongfeng',
