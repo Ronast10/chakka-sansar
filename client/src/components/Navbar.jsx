@@ -3,7 +3,8 @@ import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 
 const links = [
-  { to: '/vehicles', label: 'Vehicles' },
+  { to: '/cars', label: 'Cars' },
+  { to: '/brands', label: 'Brands' },
   { to: '/compare', label: 'Compare' },
 ]
 
