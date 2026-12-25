@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import CarImage from '../components/CarImage'
 import CarCard from '../components/CarCard'
+import CompareButton from '../components/CompareButton'
 import { cars, getCar } from '../data/cars'
 import { getBrand } from '../data/brands'
 import { formatPrice, formatFullPrice } from '../utils/format'
@@ -12,12 +13,11 @@ const MIN_SLOTS = 3
 export default function CarDetail() {
   const { slug } = useParams()
   const car = getCar(slug)
-  const [active, setActive] = useState(0)
 
-  // Go back to the first photo when you open a different car
-  useEffect(() => {
-    setActive(0)
-  }, [slug])
+  // The chosen photo is tied to a car, so it resets automatically when the car changes
+  const [selection, setSelection] = useState({ slug, index: 0 })
+  const active = selection.slug === slug ? selection.index : 0
+  const setActive = (index) => setSelection({ slug, index })
 
   if (!car) {
     return (
@@ -82,7 +82,7 @@ export default function CarDetail() {
             src={slots[active].src}
             alt={car.name}
             label={slots[active].label}
-            className="aspect-[4/3] w-full rounded-2xl"
+            className="aspect-4/3 w-full rounded-2xl"
           />
 
           <div className="mt-4 grid grid-cols-3 gap-3">
@@ -98,7 +98,7 @@ export default function CarDetail() {
                   src={slot.src}
                   alt={`${car.name} photo ${i + 1}`}
                   label={slot.label}
-                  className="aspect-[4/3] w-full rounded-lg"
+                  className="aspect-4/3 w-full rounded-lg"
                 />
               </button>
             ))}
@@ -116,6 +116,7 @@ export default function CarDetail() {
           <h1 className="mt-2 text-4xl font-semibold tracking-tight">{car.name}</h1>
           <p className="mt-4 text-3xl font-medium">{formatPrice(car.price)}</p>
           <p className="mt-1 text-sm text-muted">{formatFullPrice(car.price)} (Ex-Showroom Nepal)</p>
+          <CompareButton slug={car.slug} size="md" className="mt-6" />
 
           <p className="mt-6 text-muted">{car.description}</p>
 
